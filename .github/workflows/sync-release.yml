@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to sync"
+        description: "Release tag to sync (e.g. v1.0.1)"
         required: true
-        default: "v1.0.0"
+        default: "v1.0.1"
 
 permissions:
   contents: write
@@ -20,26 +20,31 @@ jobs:
           GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
           mkdir -p dist
-          gh release download "${{ inputs.tag }}" \
+          TAG="${{ inputs.tag }}"
+          APK_NAME="MarkhorBrowser-${TAG}-arm64.apk"
+          gh release download "$TAG" \
             -R emanjamber/vortex-browser \
-            -p "MarkhorBrowser-v1.0.0-arm64.apk" \
+            -p "$APK_NAME" \
             -D dist
           ls -lh dist/
-          sha256sum dist/MarkhorBrowser-v1.0.0-arm64.apk > dist/SHA256SUMS.txt
+          sha256sum "dist/$APK_NAME" > dist/SHA256SUMS.txt
           cat dist/SHA256SUMS.txt
 
       - name: Publish Public Release on markhor-browser
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          TAG="${{ inputs.tag }}"
+          APK_NAME="MarkhorBrowser-${TAG}-arm64.apk"
           SHA=$(awk '{print $1}' dist/SHA256SUMS.txt)
-          gh release delete "${{ inputs.tag }}" -R "${{ github.repository }}" --yes 2>/dev/null || true
-          gh release create "${{ inputs.tag }}" \
-            dist/MarkhorBrowser-v1.0.0-arm64.apk \
+          gh release delete "$TAG" -R "${{ github.repository }}" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            "dist/$APK_NAME" \
             dist/SHA256SUMS.txt \
             -R "${{ github.repository }}" \
-            --title "𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 — Markhor Browser ${{ inputs.tag }}" \
-            --notes "## 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 (Markhor Browser) ${{ inputs.tag }}
+            --latest \
+            --title "𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 — Markhor Browser ${TAG}" \
+            --notes "## 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 (Markhor Browser) ${TAG}
 
           - **Website:** https://emanjamber.github.io/markhor-browser/
           - **Official 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 WhatsApp Community:** https://chat.whatsapp.com/KYtWQGLCd6C91nQ7LAPYuh?s=cl&p=a&iam=2
@@ -49,5 +54,6 @@ jobs:
           - **Architecture:** \`arm64-v8a\` (Android 8.0 – 15+, APK v2 Signed)
           - **SHA-256:** \`$SHA\`
 
-          ### Supported Extension Sources
-          Chrome Web Store (\`.crx\`), Firefox Add-ons (\`.xpi\`), Microsoft Edge Add-ons (\`.crx\`), Opera Add-ons, direct URLs / IDs, and local \`.crx\` / \`.xpi\` / \`.zip\` / \`.nex\` files."
+          ### What's Fixed in ${TAG}
+          - Fixed GeckoView child-process startup crash (main-process guard prevents recursive GeckoRuntime initialization inside \`:tab*\` / \`:gpu\` child processes)
+          - Persistent release signing key enabled for seamless future updates"

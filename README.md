@@ -3,7 +3,7 @@
 Official public distribution page & APK release repository for **Markhor Browser** (installed on Android as **`𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥`**).
 
 - **Website:** https://emanjamber.github.io/markhor-browser/
-- **Direct APK Download (v1.0.0 • ARM64):** https://github.com/emanjamber/markhor-browser/releases/download/v1.0.0/MarkhorBrowser-v1.0.0-arm64.apk
+- **Direct APK Download (v1.0.1 • ARM64):** https://github.com/emanjamber/markhor-browser/releases/download/v1.0.1/MarkhorBrowser-v1.0.1-arm64.apk
 - **Official 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 WhatsApp Group:** https://chat.whatsapp.com/KYtWQGLCd6C91nQ7LAPYuh?s=cl&p=a&iam=2
 
 ## Highlights
