@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 — Markhor Browser for Android (Chrome &amp; Multi-Store Extensions)</title>
+  <meta name="description" content="Download Markhor Browser (𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥) for Android — install real browser extensions from Chrome Web Store (.crx), Firefox Add-ons (.xpi), Microsoft Edge, Opera &amp; local files." />
+  <meta name="theme-color" content="#0B0D14" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 • Markhor Browser for Android" />
+  <meta property="og:description" content="Install Chrome (.crx), Firefox (.xpi), Edge, Opera &amp; local extensions natively on Android. Download v1.0.0 APK &amp; join the 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 WhatsApp community." />
+  <meta property="og:url" content="https://emanjamber.github.io/markhor-browser/" />
+  <meta property="og:image" content="https://emanjamber.github.io/markhor-browser/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #080a10;
+      --surface: #111522;
+      --card: #171c2d;
+      --border: #252e46;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --cyan: #22d3ee;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #128c7e;
+      --chrome: #4285f4;
+      --firefox: #ff7139;
+      --edge: #0ea5e9;
+      --opera: #ff1b2d;
+      --local: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient top glow */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(600px circle at 15% 10%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(520px circle at 85% 20%, rgba(34, 211, 238, 0.13), transparent 60%),
+        radial-gradient(520px circle at 50% 95%, rgba(37, 211, 102, 0.08), transparent 65%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 16, 0.78);
+      border-bottom: 1px solid rgba(37, 46, 70, 0.7);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #3b82f6 55%, #06b6d4 100%);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.38);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 14px 34px rgba(99, 102, 241, 0.52);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+      color: #041d0f;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
+    }
+    .btn-whatsapp:hover {
+      box-shadow: 0 14px 30px rgba(37, 211, 102, 0.42);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--indigo); }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c7d2fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 45%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .meta-badges span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(23, 28, 45, 0.85);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    /* Phone Mockup */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .phone {
+      width: 310px;
+      border-radius: 36px;
+      background: #0b0d14;
+      border: 2px solid #2b3552;
+      padding: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(99, 102, 241, 0.08);
+      position: relative;
+    }
+    .phone-notch {
+      width: 88px;
+      height: 18px;
+      background: #06070b;
+      border-radius: 99px;
+      margin: 0 auto 12px;
+    }
+    .mock-urlbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #171d2e;
+      border: 1px solid #2a3450;
+      border-radius: 18px;
+      padding: 7px 12px;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+    .mock-ext-strip {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .mock-ext-chip {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: #171d2e;
+      border: 1px solid #2a3450;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mock-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.58rem;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .mock-hero {
+      text-align: center;
+      padding: 14px 8px;
+      background: linear-gradient(180deg, rgba(99,102,241,0.12), rgba(17,21,34,0.4));
+      border: 1px solid rgba(99,102,241,0.28);
+      border-radius: 18px;
+      margin-bottom: 12px;
+    }
+    .mock-hero img {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      margin-bottom: 6px;
+    }
+    .mock-hero-name {
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+    .mock-hero-sub {
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mock-tile {
+      background: #141928;
+      border: 1px solid #252e46;
+      border-radius: 12px;
+      padding: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .mock-tile small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.6rem;
+      margin-top: 2px;
+    }
+    .mock-banner {
+      background: #131826;
+      border: 1.5px solid var(--chrome);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mock-banner-btn {
+      background: var(--chrome);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head {
+      margin-bottom: 26px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 660px;
+      font-size: 0.96rem;
+    }
+
+    /* Stores Strip */
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .store-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .store-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--indigo);
+    }
+    .store-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .store-card h3 { font-size: 1rem; margin-bottom: 5px; }
+    .store-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--indigo-soft);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .step-card p { font-size: 0.86rem; color: var(--muted); }
+
+    /* WhatsApp Community Banner */
+    .community-card {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.14) 0%, rgba(17, 21, 34, 0.96) 55%, rgba(99, 102, 241, 0.15) 100%);
+      border: 1.5px solid rgba(37, 211, 102, 0.48);
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .community-card h2 {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .community-card p {
+      color: #cbd5e1;
+      max-width: 560px;
+      font-size: 0.95rem;
+    }
+
+    /* Specs table */
+    .specs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .spec-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .spec-item strong {
+      font-size: 0.96rem;
+      word-break: break-all;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 44px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--cyan); }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 38px;
+        gap: 32px;
+      }
+      .nav-actions .hide-sm { display: none; }
+      .community-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="favicon.svg" alt="Markhor Browser Icon" />
+        <div>
+          <div class="brand-title">𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥</div>
+          <div class="brand-sub">Markhor Browser • Android</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-whatsapp btn-sm hide-sm" href="https://chat.whatsapp.com/KYtWQGLCd6C91nQ7LAPYuh?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.47h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.4zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.37a9.84 9.84 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7.01c0 5.46-4.44 9.85-9.91 9.85zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+          Join 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥
+        </a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/emanjamber/markhor-browser/releases/download/v1.0.0/MarkhorBrowser-v1.0.0-arm64.apk">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download APK
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container hero">
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          v1.0.0 Release • Android ARM64 • Gecko Engine 138
+        </div>
+        <h1>
+          <span class="gradient-text">𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥</span><br />
+          Markhor Browser
+        </h1>
+        <p class="hero-desc">
+          A fast, privacy-focused Android browser built with a true native WebExtension engine. Install real desktop extensions directly from the <strong>Chrome Web Store (.crx)</strong>, <strong>Firefox Add-ons (.xpi)</strong>, <strong>Microsoft Edge Add-ons</strong>, <strong>Opera Add-ons</strong>, or local files — right on your phone.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/emanjamber/markhor-browser/releases/download/v1.0.0/MarkhorBrowser-v1.0.0-arm64.apk">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK (v1.0.0 • 92.9 MB)
+          </a>
+          <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/KYtWQGLCd6C91nQ7LAPYuh?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.47h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.4zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.37a9.84 9.84 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7.01c0 5.46-4.44 9.85-9.91 9.85zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+            Join 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/emanjamber/markhor-browser/releases/tag/v1.0.0" target="_blank" rel="noopener">
+            All Releases
+          </a>
+        </div>
+
+        <div class="meta-badges">
+          <span>Android 8.0 – 15+</span>
+          <span>Package: com.markhor.browser</span>
+          <span>APK v2 Signed</span>
+          <span>Free &amp; Ad-Free</span>
+        </div>
+      </div>
+
+      <!-- Interactive Mobile App Preview -->
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="mock-urlbar">
+            <span>🔒 chromewebstore.google.com</span>
+            <span>🧩 3</span>
+          </div>
+          <div class="mock-ext-strip">
+            <span class="mock-ext-chip">🛡️ uBlock <span class="mock-badge">14</span></span>
+            <span class="mock-ext-chip">🌙 Dark Reader</span>
+            <span class="mock-ext-chip">🐒 Violentm...</span>
+          </div>
+          <div class="mock-hero">
+            <img src="favicon.svg" alt="Markhor Icon" />
+            <div class="mock-hero-name">𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥</div>
+            <div class="mock-hero-sub">Markhor Browser • Multi-Store Extensions</div>
+          </div>
+          <div class="mock-grid">
+            <div class="mock-tile" style="border-color: rgba(66,133,244,0.45);">
+              <span style="color:#60a5fa;">CRX</span> Chrome Store
+              <small>1-tap .crx convert</small>
+            </div>
+            <div class="mock-tile" style="border-color: rgba(255,113,57,0.45);">
+              <span style="color:#fb923c;">XPI</span> Firefox AMO
+              <small>Native signed .xpi</small>
+            </div>
+            <div class="mock-tile" style="border-color: rgba(14,165,233,0.45);">
+              <span style="color:#38bdf8;">EDGE</span> Edge Add-ons
+              <small>Microsoft .crx</small>
+            </div>
+            <div class="mock-tile" style="border-color: rgba(16,185,129,0.45);">
+              <span style="color:#34d399;">FILE</span> Sideload Local
+              <small>.crx / .xpi / .zip</small>
+            </div>
+          </div>
+          <div class="mock-banner">
+            <div>
+              <div style="font-size:0.62rem;color:#60a5fa;font-weight:800;">CHROME WEB STORE</div>
+              <div style="font-size:0.74rem;font-weight:700;">Dark Reader</div>
+            </div>
+            <div class="mock-banner-btn">⬇ Install</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Extension Stores -->
+    <section class="container">
+      <div class="section-head">
+        <h2>Install Extensions from Everywhere</h2>
+        <p>Browse any major extension store inside 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 — an automatic floating install bar appears the moment you open an extension page.</p>
+      </div>
+      <div class="stores-grid">
+        <div class="store-card">
+          <span class="store-tag" style="background: rgba(66,133,244,0.2); color: #60a5fa;">CHROME CRX2 / CRX3</span>
+          <h3>Chrome Web Store</h3>
+          <p>Downloads official .crx packages directly, adapts MV2/MV3 service workers &amp; injects Chrome API shims automatically.</p>
+        </div>
+        <div class="store-card">
+          <span class="store-tag" style="background: rgba(255,113,57,0.2); color: #fb923c;">NATIVE XPI</span>
+          <h3>Firefox Add-ons (AMO)</h3>
+          <p>Native full-power Mozilla WebExtensions — uBlock Origin, Violentmonkey, SponsorBlock, Privacy Badger, and live AMO search.</p>
+        </div>
+        <div class="store-card">
+          <span class="store-tag" style="background: rgba(14,165,233,0.2); color: #38bdf8;">EDGE CRX</span>
+          <h3>Microsoft Edge Add-ons</h3>
+          <p>Detects Edge Add-ons detail pages automatically, pulls the .crx package, and converts it cleanly on-device.</p>
+        </div>
+        <div class="store-card">
+          <span class="store-tag" style="background: rgba(255,27,45,0.2); color: #f87171;">OPERA CRX / NEX</span>
+          <h3>Opera Add-ons</h3>
+          <p>Auto-desktop browsing for Opera Add-ons with direct package extraction and on-device compatibility adaptation.</p>
+        </div>
+        <div class="store-card">
+          <span class="store-tag" style="background: rgba(16,185,129,0.2); color: #34d399;">LOCAL &amp; GITHUB</span>
+          <h3>URL, ID &amp; Local Files</h3>
+          <p>Paste any 32-char Chrome ID, GitHub release link, or pick local .crx, .xpi, .zip, or .nex packages from phone storage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="container">
+      <div class="section-head">
+        <h2>Engineered for Power Users on Android</h2>
+        <p>Everything you expect from a daily-driver browser plus full desktop extension popups, options pages, and privacy controls.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3>Real Extension Popups &amp; Toolbar</h3>
+          <p>Active extensions appear in a live toolbar strip with badge counters. Tap any icon to interact with its real HTML/JS popup or open its full options dashboard.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Smart Chrome MV3 Adapter</h3>
+          <p>Converts classic &amp; ES-module Chrome MV3 service workers into Gecko-compatible event pages, normalizes split incognito, and auto-grants requested host access.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Privacy &amp; Private Tabs</h3>
+          <p>Dedicated Private Tabs with Enhanced Tracking Protection, cookie isolation, per-extension Private Mode toggles, and zero telemetry bloat.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🖥️</div>
+          <h3>Auto-Desktop Mode for Stores</h3>
+          <p>Automatically switches Chrome Web Store, Edge Add-ons, and Opera Add-ons to Desktop mode so full listings and install actions always render cleanly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📑</div>
+          <h3>Multi-Tab, Bookmarks &amp; Find</h3>
+          <p>Clean Material 3 dark &amp; light themes, visual tab grid, searchable history, bookmarks, Android DownloadManager integration, and Find-in-Page.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔓</div>
+          <h3>Unsigned &amp; Developer Friendly</h3>
+          <p>Built on GeckoView Nightly 138 with unsigned add-on installation enabled so your custom zipped developer extensions and converted CRX files run freely.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Install -->
+    <section class="container">
+      <div class="section-head">
+        <h2>How to Install in 30 Seconds</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Download the APK</h3>
+          <p>Tap <strong>Download APK</strong> above to save <code>MarkhorBrowser-v1.0.0-arm64.apk</code> to your Android phone.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Install 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥</h3>
+          <p>Open the downloaded APK and tap <strong>Install</strong> (allow "Install unknown apps" for your browser/file manager if prompted).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Add Extensions in 1 Tap</h3>
+          <p>Open the <strong>🧩 Extensions Hub</strong> to install Featured extensions or browse Chrome Web Store, Firefox, Edge &amp; Opera directly!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official WhatsApp Community Banner -->
+    <section class="container">
+      <div class="community-card">
+        <div>
+          <span class="store-tag" style="background: rgba(37,211,102,0.22); color: #4ade80; margin-bottom: 10px;">OFFICIAL COMMUNITY</span>
+          <h2>Join 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 on WhatsApp</h2>
+          <p>Get new Markhor Browser updates, beta builds, top working Chrome/Firefox extension picks, tips, and direct support inside our official <strong>𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥</strong> WhatsApp group.</p>
+        </div>
+        <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/KYtWQGLCd6C91nQ7LAPYuh?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.47h.01c6.59 0 11.94-5.35 11.94-11.94 0-3.19-1.24-6.19-3.49-8.4zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.37a9.84 9.84 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7.01c0 5.46-4.44 9.85-9.91 9.85zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+          Open 𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 Group
+        </a>
+      </div>
+    </section>
+
+    <!-- Release Specs -->
+    <section class="container">
+      <div class="section-head">
+        <h2>Verified Release Specs</h2>
+      </div>
+      <div class="specs-card">
+        <div class="spec-item">
+          <small>Installed Label</small>
+          <strong>𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥</strong>
+        </div>
+        <div class="spec-item">
+          <small>Play Store Title</small>
+          <strong>Markhor Browser</strong>
+        </div>
+        <div class="spec-item">
+          <small>Package ID</small>
+          <strong>com.markhor.browser</strong>
+        </div>
+        <div class="spec-item">
+          <small>Version &amp; ABI</small>
+          <strong>v1.0.0 • arm64-v8a (92.9 MB)</strong>
+        </div>
+        <div class="spec-item">
+          <small>Browser Engine</small>
+          <strong>Mozilla GeckoView 138 (MV2 + MV3)</strong>
+        </div>
+        <div class="spec-item">
+          <small>Compatibility</small>
+          <strong>Android 8.0 (SDK 26) – Android 15 (SDK 35)</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥</strong> — Markhor Browser for Android
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/emanjamber/markhor-browser/releases/download/v1.0.0/MarkhorBrowser-v1.0.0-arm64.apk">Download APK</a>
+        <a href="https://github.com/emanjamber/markhor-browser/releases">Releases</a>
+        <a href="https://chat.whatsapp.com/KYtWQGLCd6C91nQ7LAPYuh?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">𝗠𝗔𝗥༽ᴷ༼𝗛𝗢𝗥 WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
